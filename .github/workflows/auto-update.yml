@@ -1,7 +1,7 @@
 name: 奥拉星数据自动更新
 on:
   schedule:
-    - cron: '0 14 * * 4'   # 北京时间每周四 22:00（UTC 14:00）
+    - cron: '0 22 * * 4'   # 北京时间每周五 06:00（UTC 周四 22:00）
   workflow_dispatch:
 permissions:
   contents: write
