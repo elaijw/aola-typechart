@@ -1,5 +1,5 @@
-/* 抓官网亚比详情页（http://aola.100bt.com/tujian/<id>.html）
 const ROOT = process.env.AOLA_WEB || 'C:/DSH/01_奥拉星页游资料站/站点/web';
+/* 抓官网亚比详情页（http://aola.100bt.com/tujian/<id>.html）
    提取：名字 / 简介 / 获取方式 / 巅峰战斗力 / 属性图标数 / 种族值(zValueDetail) / 技能(skillDetail) / jinglingId
    断点续抓：结果逐行追加到 官网亚比-详情.jsonl，已在文件里的 id 会跳过。 */
 const fs = require('fs');
