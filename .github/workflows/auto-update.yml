@@ -1,0 +1,45 @@
+name: 奥拉星数据自动更新
+on:
+  schedule:
+    - cron: '0 14 * * 4'   # 北京时间每周四 22:00（UTC 14:00）
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: aola-auto-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      AOLA_WEB: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 抓取官网分类 / 详情 / H5 并构建校验
+        run: |
+          node scrape/fetch_categories.js
+          if [ -f scrape/官网亚比-详情.jsonl ]; then
+            node scrape/fetch_details.js --refresh=200
+          else
+            node scrape/fetch_details.js
+          fi
+          node scrape/merge_official.js
+          node scrape/final_report.js
+          node scrape/fetch_h5.js
+          node build_site.js
+          node verify_site.js
+          node verify_render.js
+      - name: 提交并发布（Pages 自动重建）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "数据无变化，跳过提交"
+          else
+            git commit -m "自动更新 $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
