@@ -1,5 +1,5 @@
-/* 体系标注：按技能文本给 连击/携击/爆发/反击/超限/蓄力 打分归类
 const ROOT = process.env.AOLA_WEB || 'C:/DSH/01_奥拉星页游资料站/站点/web';
+/* 体系标注：按技能文本给 连击/携击/爆发/反击/超限/蓄力 打分归类
    输入：scrape/超系光启亚比.json
    输出：scrape/体系标注.json、scrape/体系标注报告.txt、scrape/体系标注.csv
    规则集中在 RULES，方便按你的经验调整。 */
