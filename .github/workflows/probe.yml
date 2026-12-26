@@ -1,14 +1,22 @@
 name: Probe aola network
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Check upstream reachability
+      - uses: actions/checkout@v4
+      - name: Probe and commit result
         run: |
-          echo "== start.json =="
-          curl -sS -m 20 -o /tmp/start.json -w "HTTP %{http_code} size=%{size_download}\n" http://aola.100bt.com/h5/start.json || true
-          echo "== yabidaquan.html =="
-          curl -sS -m 20 -o /dev/null -w "HTTP %{http_code} size=%{size_download}\n" http://aola.100bt.com/yabidaquan.html || true
-          echo "== img4.a0bi.com =="
-          curl -sS -m 20 -o /dev/null -w "HTTP %{http_code} size=%{size_download}\n" https://img4.a0bi.com/ || true
+          {
+            echo "time: $(date -u +%FT%TZ)"
+            echo -n "start.json: "; curl -sS -m 20 -o /tmp/start.json -w "HTTP %{http_code} size=%{size_download}\n" http://aola.100bt.com/h5/start.json || echo FAIL
+            echo -n "yabidaquan.html: "; curl -sS -m 20 -o /dev/null -w "HTTP %{http_code} size=%{size_download}\n" http://aola.100bt.com/yabidaquan.html || echo FAIL
+            echo -n "img4.a0bi.com: "; curl -sS -m 20 -o /dev/null -w "HTTP %{http_code} size=%{size_download}\n" https://img4.a0bi.com/ || echo FAIL
+          } > probe-result.txt
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add probe-result.txt
+          git commit -m "probe result" || true
+          git push || true
