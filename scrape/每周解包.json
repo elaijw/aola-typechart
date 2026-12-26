@@ -1,0 +1,70 @@
+{
+ "说明": "每周四晚发包后的「解包」对比：新增亚比 / 体系新增标注 / 系别变化 / 新增技能 / 新增活动资源。与上一版快照对比生成。",
+ "生成时间": "2026-12-26T16:51:25.693Z",
+ "本周版本": "20261105205326",
+ "上一版本": null,
+ "统计": {
+  "新增亚比": 0,
+  "体系新增": 0,
+  "系别变化": 0,
+  "新增技能": 0,
+  "新增活动": 0,
+  "data文件变化": 0
+ },
+ "本周发包": {
+  "文件数": 27,
+  "时间戳": 20261225181746,
+  "文件": [
+   "activityres/activity241220/bookannualfee/main/img_1_6.png",
+   "js/activity261218/bingxuenvhuangfight26/panel/BXNHF26_MainPl.js",
+   "activityres/activity261204/sixthousanddayswelfare/STDW_MainPl.json",
+   "activityres/activity241220/bookannualfee/main.atlas",
+   "activityres/activity241220/bookannualfee/main/img_SYFJ_15.png",
+   "js/activity250606/jichuxunlianying/panel/JCXLY_MainPl.js",
+   "activityres/activity241220/bookannualfee/main/img_1_8.png",
+   "activityres/activity241220/bookannualfee/main/img_1_7.png",
+   "activityres/activity241220/bookannualfee/main/img_SYFJ_1.png",
+   "js/bundle.js",
+   "activityres/activity241220/bookannualfee/.rec",
+   "js/activity240628/nianfeiassistant/panel/NFA_Main.js",
+   "activityres/activity241220/bookannualfee/main.png",
+   "activityres/activity241220/bookannualfee/main/img_SYFJ_2.png",
+   "activityres/activity241220/bookannualfee/main/img_bg.png",
+   "data/change.json",
+   "js/activity261120/chuangzuojili26/panel/CZJL26_MainPl.js",
+   "data/pmdatalist.json",
+   "unpack.json",
+   "js/activity261225/kaisafight26/panel/KSF26_MainPl.js",
+   "js/gamemain.js",
+   "activityres/activity241220/bookannualfee/BAF_MainPanel.json",
+   "data/pmdatalist.abc",
+   "data/petdictionarydata.json",
+   "js/activity/ActivityConfig.js",
+   "activityres/activity241220/bookannualfee/main/img_SYFJ_16.png",
+   "data/petcarddata.json"
+  ],
+  "活动资源": [
+   {
+    "目录": "activity241220",
+    "子目录": "bookannualfee",
+    "入口": "activityres/activity241220/bookannualfee/BAF_MainPanel.json",
+    "名称": ""
+   },
+   {
+    "目录": "activity261204",
+    "子目录": "sixthousanddayswelfare",
+    "入口": "activityres/activity261204/sixthousanddayswelfare/STDW_MainPl.json",
+    "名称": "帝皇龙"
+   }
+  ],
+  "新增亚比资源": []
+ },
+ "新增亚比": [],
+ "体系新增": [],
+ "系别变化": [],
+ "新技能名": [],
+ "新活动": [],
+ "历史": [
+  "2026-12-21"
+ ]
+}
