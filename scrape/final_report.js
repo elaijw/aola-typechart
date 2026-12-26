@@ -1,5 +1,5 @@
-/* 生成最终报告（基于 官网亚比.json 的实际内容），并归档到 提取结果 */
 const ROOT = process.env.AOLA_WEB || 'C:/DSH/01_奥拉星页游资料站/站点/web';
+/* 生成最终报告（基于 官网亚比.json 的实际内容），并归档到 提取结果 */
 const fs = require('fs');
 const DIR = ROOT + '/scrape';
 const d = JSON.parse(fs.readFileSync(DIR + '/官网亚比.json', 'utf8'));
