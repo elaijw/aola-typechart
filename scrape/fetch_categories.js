@@ -1,5 +1,5 @@
-/* 抓官网亚比的「系别分类」：45 个系别码各查一次，得到 亚比 → 官方系别
 const ROOT = process.env.AOLA_WEB || 'C:/DSH/01_奥拉星页游资料站/站点/web';
+/* 抓官网亚比的「系别分类」：45 个系别码各查一次，得到 亚比 → 官方系别
    接口：http://service.100bt.com/article/queryListByCids.jsonp?cids=<码>&callback=cb
    输出：官网亚比-系别.json、官网亚比-系别报告.txt */
 const fs = require('fs');
