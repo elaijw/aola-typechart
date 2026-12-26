@@ -19,7 +19,10 @@ jobs:
         with:
           node-version: '22'
       - name: 抓取官网分类 / 详情 / H5 并构建校验
+        id: update
         run: |
+          set -o pipefail
+          (
           node scrape/fetch_categories.js
           if [ -f scrape/官网亚比-详情.jsonl ]; then
             node scrape/fetch_details.js --refresh=200
@@ -32,7 +35,9 @@ jobs:
           node build_site.js
           node verify_site.js
           node verify_render.js
+          ) 2>&1 | tee run-log.txt
       - name: 提交并发布（Pages 自动重建）
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
