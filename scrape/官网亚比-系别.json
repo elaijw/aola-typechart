@@ -4,7 +4,7 @@
   "名单接口": "http://service.100bt.com/article/queryListByCids.jsonp?cids=13000",
   "系别接口": "http://service.100bt.com/article/queryListByCids.jsonp?cids=<系别码>",
   "页面": "http://aola.100bt.com/yabi/yabidaquan.html",
-  "抓取时间": "2026-12-26T16:47:17.573Z"
+  "抓取时间": "2027-01-01T02:28:33.091Z"
  },
  "规模": {
   "亚比总数": 3734,
